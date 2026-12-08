@@ -99,7 +99,7 @@ http://localhost:5500/index.html
 
 **Результат роботи аналітичного та чисельного методів:**
 
-![Screenshot](<Screenshots/Screenshot 2026-12-08 180208.png>)
+![Screenshot](<Sreenshots/Screenshot 2026-12-08 180208.png>)
 
 ### Висновки щодо порівняння методів
 
