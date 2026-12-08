@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GPS Positioning System</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/numeric/1.2.6/numeric.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>GPS Positioning System</h1>
+        <p>Розрахунок положення обєкту методом трилатерації</p>
+    </header>
+
+    <main>
+
+        <!-- Статус підключення -->
+        <section class="connection-panel">
+            <div>
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span id="connectionStatus">Вимкнено</span>
+            </div>
+
+            <div>
+                <span class="info-label">Кількість супутників:</span>
+                <span id="satelliteCount">0 / 3</span>
+            </div>
+        </section>
+
+        <!-- Основна область -->
+        <section class="main-layout">
+
+            <!-- Графіки -->
+            <div class="panel graph-panel">
+                <h2>Карта расположення</h2>
+
+                <div id="gpsPlot"></div>
+
+                <div class="legend">
+                    <div>
+                        <span class="legend-point satellite"></span>
+                        Супутники
+                    </div>
+
+                    <div>
+                        <span class="legend-point analytical"></span>
+                        Аналітичний метод
+                    </div>
+
+                    <div>
+                        <span class="legend-point numerical"></span>
+                        Чисельний метод
+                    </div>
+                </div>
+            </div>
+
+            <!-- Інформація -->
+            <div class="side-panel">
+
+                <div class="panel">
+                    <h2>Положення обєкта</h2>
+
+                    <div class="result-item">
+                        <span>Аналітичний метод</span>
+                        <strong id="analyticalPosition">X: — | Y: —</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Чисельний метод</span>
+                        <strong id="numericalPosition">X: — | Y: —</strong>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Інформація о супутниках</h2>
+
+                    <div id="satelliteList">
+                        <p class="empty-message">
+                            Очікування даних зі супутнику...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Інформація про розрахунки</h2>
+
+                    <div class="result-item">
+                        <span>Розкид часу</span>
+                        <strong id="timeSpread">—</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Статус розрахунку</span>
+                        <strong id="calculationStatus">Очікування даних</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GPS Positioning System | Лабораторна робота</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
